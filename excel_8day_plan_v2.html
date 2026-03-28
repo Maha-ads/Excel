@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Mastery — 8-Day Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --green:#1a6b4a;--green-light:#e8f5ef;--green-mid:#2d8a61;
+  --ink:#0d1b14;--ink-mid:#2e4039;--ink-soft:#5a7068;
+  --paper:#f8faf9;--paper-2:#eef3f1;
+  --border:rgba(26,107,74,0.12);--border-strong:rgba(26,107,74,0.25);
+  --white:#ffffff;
+  --blue:#1a4a8a;--blue-light:#e8eef8;
+  --amber:#8a5a1a;--amber-light:#f8f2e8;
+  --red:#8a2a1a;--red-light:#f8ebe8;
+  --purple:#5a1a8a;--purple-light:#f0e8f8;
+  --teal:#1a6a7a;--teal-light:#e8f4f8;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;min-height:100vh;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(248,250,249,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 2rem;}
+.nav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px;}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:17px;color:var(--green);text-decoration:none;white-space:nowrap;}
+.nav-tabs{display:flex;gap:2px;list-style:none;flex-wrap:wrap;}
+.nav-tabs a{display:block;padding:5px 11px;font-size:12px;font-weight:500;color:var(--ink-soft);text-decoration:none;border-radius:6px;transition:all 0.15s;white-space:nowrap;}
+.nav-tabs a:hover{background:var(--green-light);color:var(--green);}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0d2b1e 0%,#1a5238 55%,#0f3d2a 100%);padding:76px 2rem 64px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-60px;width:420px;height:420px;background:radial-gradient(circle,rgba(45,138,97,0.28) 0%,transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-100px;left:8%;width:320px;height:320px;background:radial-gradient(circle,rgba(26,107,74,0.18) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1140px;margin:0 auto;position:relative;z-index:1;}
+.hero-eyebrow{display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#7ddba8;background:rgba(125,219,168,0.12);border:1px solid rgba(125,219,168,0.22);padding:5px 14px;border-radius:999px;margin-bottom:22px;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(34px,5vw,56px);color:#fff;line-height:1.1;letter-spacing:-0.02em;margin-bottom:18px;}
+.hero h1 em{font-style:italic;color:#7ddba8;}
+.hero-desc{font-size:15.5px;color:rgba(255,255,255,0.62);max-width:500px;margin-bottom:38px;line-height:1.75;}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;gap:4px;}
+.stat-num{font-family:'DM Serif Display',serif;font-size:27px;color:#7ddba8;line-height:1;}
+.stat-label{font-size:11.5px;color:rgba(255,255,255,0.42);font-weight:400;}
+
+/* MAIN */
+main{max-width:1140px;margin:0 auto;padding:56px 2rem 80px;}
+
+/* SECTION TITLES */
+.section-heading{font-family:'DM Serif Display',serif;font-size:26px;color:var(--ink);letter-spacing:-0.01em;margin-bottom:6px;}
+.section-sub{font-size:14px;color:var(--ink-soft);margin-bottom:24px;}
+.section-divider{border:none;border-top:1px solid var(--border);margin:52px 0;}
+
+/* OVERVIEW CARDS */
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:52px;}
+.overview-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 20px;cursor:pointer;transition:all 0.2s;text-decoration:none;display:block;}
+.overview-card:hover{border-color:var(--border-strong);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,107,74,0.07);}
+.ov-day{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px;}
+.ov-title{font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.3;}
+.ov-count{font-size:11px;color:var(--ink-soft);margin-top:7px;}
+.fin-badge{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--amber);background:var(--amber-light);padding:2px 7px;border-radius:4px;margin-top:6px;}
+
+/* DAY SECTIONS */
+.day-section{margin-bottom:60px;scroll-margin-top:76px;}
+.day-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+.day-number{flex-shrink:0;width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:20px;}
+.day-meta{flex:1;}
+.day-tag{font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;}
+.day-title-big{font-family:'DM Serif Display',serif;font-size:24px;color:var(--ink);letter-spacing:-0.01em;line-height:1.2;margin-bottom:5px;}
+.day-desc{font-size:13.5px;color:var(--ink-soft);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.panel{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.panel-header{padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);}
+.panel-icon{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.panel-title{font-size:11.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;}
+.panel-body{padding:4px 0;}
+
+/* DIFFICULTY BADGE */
+.diff{display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:middle;flex-shrink:0;}
+.diff-b{background:#e8f5ef;color:#1a6b4a;}
+.diff-i{background:#e8eef8;color:#1a4a8a;}
+.diff-a{background:#f8ebe8;color:#8a2a1a;}
+
+.topic-item{display:flex;align-items:flex-start;gap:8px;padding:9px 18px;font-size:13px;color:var(--ink);border-bottom:1px solid rgba(0,0,0,0.04);line-height:1.45;transition:background 0.12s;}
+.topic-item:last-child{border-bottom:none;}
+.topic-item:hover{background:var(--paper);}
+.topic-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.topic-text{flex:1;}
+.practice-item{display:flex;gap:10px;padding:11px 18px;border-bottom:1px solid rgba(0,0,0,0.04);transition:background 0.12s;}
+.practice-item:last-child{border-bottom:none;}
+.practice-item:hover{background:var(--paper);}
+.practice-num{flex-shrink:0;width:21px;height:21px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;margin-top:1px;}
+.practice-text{font-size:13px;color:var(--ink);line-height:1.5;}
+
+/* CHECKLIST */
+.checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px;}
+.check-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
+.check-card-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,0.04);cursor:pointer;}
+.check-item:last-child{border-bottom:none;}
+.check-item input[type=checkbox]{width:15px;height:15px;accent-color:var(--green);cursor:pointer;flex-shrink:0;margin-top:2px;}
+.check-label{font-size:12.5px;color:var(--ink);line-height:1.4;cursor:pointer;transition:color 0.15s;}
+.check-item.done .check-label{text-decoration:line-through;color:var(--ink-soft);}
+.progress-wrap{background:var(--paper-2);border-radius:999px;height:7px;overflow:hidden;margin-bottom:6px;}
+.progress-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green-mid),var(--green));transition:width 0.4s;}
+.progress-text{font-size:12px;color:var(--ink-soft);}
+
+/* INTERVIEW Q&A */
+.qa-list{display:flex;flex-direction:column;gap:10px;}
+.qa-item{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.qa-q{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;cursor:pointer;transition:background 0.15s;user-select:none;}
+.qa-q:hover{background:var(--paper);}
+.qa-q-icon{width:22px;height:22px;border-radius:6px;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.qa-q-text{font-size:13.5px;font-weight:500;color:var(--ink);flex:1;line-height:1.4;}
+.qa-toggle{font-size:16px;color:var(--ink-soft);transition:transform 0.2s;flex-shrink:0;margin-top:1px;}
+.qa-a{display:none;padding:0 18px 14px 52px;font-size:13px;color:var(--ink-mid);line-height:1.65;border-top:1px solid var(--border);}
+.qa-a.open{display:block;}
+.qa-toggle.open{transform:rotate(45deg);}
+
+/* CHEAT SHEET */
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+.cheat-card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.cheat-card-header{padding:12px 16px;border-bottom:1px solid var(--border);font-size:11.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;}
+.cheat-table{width:100%;border-collapse:collapse;}
+.cheat-table tr:not(:last-child){border-bottom:1px solid rgba(0,0,0,0.05);}
+.cheat-table td{padding:9px 16px;font-size:12.5px;vertical-align:top;line-height:1.45;}
+.cheat-table td:first-child{font-family:'DM Sans',monospace;font-weight:500;color:var(--green);white-space:nowrap;width:38%;}
+.cheat-table td:last-child{color:var(--ink-soft);}
+
+/* TIPS */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.tip-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 20px;}
+.tip-icon{font-size:20px;margin-bottom:10px;}
+.tip-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+.tip-body{font-size:13px;color:var(--ink-soft);line-height:1.65;}
+.tip-body code{background:var(--paper-2);padding:1px 5px;border-radius:4px;font-size:12px;color:var(--green);font-family:monospace;}
+
+/* MISTAKES */
+.mistakes-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;}
+.mistake-item{background:var(--white);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:12px;padding:14px 18px;}
+.mistake-wrong{font-size:13px;font-weight:500;color:var(--red);margin-bottom:5px;}
+.mistake-right{font-size:13px;color:var(--ink-soft);line-height:1.5;}
+.mistake-right strong{color:var(--green);font-weight:500;}
+
+/* DATASETS */
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+.ds-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 18px;text-decoration:none;display:block;transition:all 0.2s;}
+.ds-card:hover{border-color:var(--border-strong);transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,107,74,0.07);}
+.ds-name{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px;}
+.ds-desc{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin-bottom:8px;}
+.ds-tag{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:0.04em;}
+.ds-url{font-size:11.5px;color:var(--green);margin-top:8px;word-break:break-all;}
+
+footer{text-align:center;padding:30px 2rem;border-top:1px solid var(--border);font-size:13px;color:var(--ink-soft);background:var(--white);}
+footer span{color:var(--green);font-weight:500;}
+
+@media(max-width:700px){
+  .two-col{grid-template-columns:1fr;}
+  .nav-tabs{display:none;}
+  .hero{padding:48px 1.5rem 48px;}
+  main{padding:36px 1.5rem 60px;}
+}
+@media print{
+  nav{display:none;}
+  .hero{print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  .day-section{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Excel Prep</a>
+    <ul class="nav-tabs">
+      <li><a href="#plan">8-Day Plan</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#interview">Interview Q&A</a></li>
+      <li><a href="#cheatsheet">Cheat Sheet</a></li>
+      <li><a href="#tips">Tips & Tricks</a></li>
+      <li><a href="#mistakes">Mistakes</a></li>
+      <li><a href="#datasets">Datasets</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Finance MBA · Interview Prep</div>
+    <h1>Master Excel in<br><em>8 Days</em></h1>
+    <p class="hero-desc">A complete interview prep guide — subtopics, practice exercises, cheat sheets, Q&A, tips, and real datasets. Built for finance roles.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Study Days</div></div>
+      <div class="stat"><div class="stat-num">60+</div><div class="stat-label">Subtopics</div></div>
+      <div class="stat"><div class="stat-num">35+</div><div class="stat-label">Exercises</div></div>
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Interview Q&A</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Sections</div></div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- OVERVIEW -->
+<div class="overview" id="plan">
+  <a href="#day1" class="overview-card"><div class="ov-day" style="color:var(--green);">Day 1</div><div class="ov-title">Basics & Formulas</div><div class="ov-count">10 topics · 5 exercises</div></a>
+  <a href="#day2" class="overview-card"><div class="ov-day" style="color:var(--purple);">Day 2</div><div class="ov-title">Lookup & Text Functions</div><div class="ov-count">12 topics · 6 exercises</div></a>
+  <a href="#day34" class="overview-card"><div class="ov-day" style="color:var(--blue);">Day 3–4</div><div class="ov-title">Data Cleaning & Handling</div><div class="ov-count">14 topics · 8 exercises</div></a>
+  <a href="#day56" class="overview-card"><div class="ov-day" style="color:var(--amber);">Day 5–6</div><div class="ov-title">Pivot Tables</div><div class="ov-count">15 topics · 7 exercises</div><div><span class="fin-badge">Finance Focus</span></div></a>
+  <a href="#day78" class="overview-card"><div class="ov-day" style="color:var(--red);">Day 7–8</div><div class="ov-title">Charts & Financial Functions</div><div class="ov-count">16 topics · 8 exercises</div><div><span class="fin-badge">Finance Focus</span></div></a>
+</div>
+
+<!-- DAY 1 -->
+<section class="day-section" id="day1">
+  <div class="day-header">
+    <div class="day-number" style="background:var(--green-light);color:var(--green);">1</div>
+    <div class="day-meta">
+      <div class="day-tag" style="color:var(--green);">Day 1</div>
+      <div class="day-title-big">Basics & Formulas</div>
+      <div class="day-desc">Build a rock-solid foundation — the building blocks every analyst needs</div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-header"><div class="panel-icon" style="background:var(--green-light);color:var(--green);">▶</div><div class="panel-title" style="color:var(--green);">Subtopics</div></div>
+      <div class="panel-body">
+        <div class="topic-item"><div class="topic-dot" style="background:var(--green);"></div><div class="topic-text">Cell referencing: relative, absolute ($), mixed ($A1 / A$1)<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--green);"></div><div class="topic-text">Named ranges — define and use in formulas<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--green);"></div><div class="topic-text">SUM, AVERAGE, MIN, MAX, COUNT, COUNTA<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--green);"></div><div class="topic-text">IF, nested IF, IFS<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--green);"></div><div class="topic-text">AND, OR, NOT logic operators<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--green);"></div><div class="topic-text">SUMIF, SUMIFS, COUNTIF, COUNTIFS, AVERAGEIF<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--green);"></div><div class="topic-text">Arithmetic operators and order of precedence<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--green);"></div><div class="topic-text">Error types: #DIV/0!, #VALUE!, #REF!, #N/A — IFERROR / IFNA<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--green);"></div><div class="topic-text">Paste Special: Values, Transpose, Formats<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--green);"></div><div class="topic-text">Keyboard shortcuts: Ctrl+Shift+End, F2, F4, Ctrl+Enter<span class="diff diff-b">Beginner</span></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-icon" style="background:var(--green-light);color:var(--green);">✎</div><div class="panel-title" style="color:var(--green);">Practice Exercises</div></div>
+      <div class="panel-body">
+        <div class="practice-item"><div class="practice-num" style="background:var(--green-light);color:var(--green);">1</div><div class="practice-text">Build a monthly budget tracker: total expenses by category using SUMIF</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--green-light);color:var(--green);">2</div><div class="practice-text">Create a grade sheet: use nested IF to assign A/B/C/D/F from scores</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--green-light);color:var(--green);">3</div><div class="practice-text">Use COUNTIFS to count employees in a dept earning above a threshold</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--green-light);color:var(--green);">4</div><div class="practice-text">Mark cells with IFERROR to clean a raw data dump full of formula errors</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--green-light);color:var(--green);">5</div><div class="practice-text">Build a sales summary using absolute references for a fixed tax rate</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 2 -->
+<section class="day-section" id="day2">
+  <div class="day-header">
+    <div class="day-number" style="background:var(--purple-light);color:var(--purple);">2</div>
+    <div class="day-meta">
+      <div class="day-tag" style="color:var(--purple);">Day 2</div>
+      <div class="day-title-big">Lookup & Text Functions</div>
+      <div class="day-desc">The most interview-tested Excel functions — master these cold</div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-header"><div class="panel-icon" style="background:var(--purple-light);color:var(--purple);">▶</div><div class="panel-title" style="color:var(--purple);">Subtopics</div></div>
+      <div class="panel-body">
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">VLOOKUP — syntax, exact vs approximate match, common mistakes<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">HLOOKUP — horizontal lookup<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">INDEX + MATCH — dynamic left-lookups, faster than VLOOKUP<span class="diff diff-a">Advanced</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">XLOOKUP (Excel 365) — spill, default values, reverse search<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">MATCH — standalone: position in a list<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">LEFT, RIGHT, MID — extract substrings<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">LEN, FIND, SEARCH — length and position-based operations<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">TRIM, CLEAN — remove extra spaces and non-printable characters<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">CONCATENATE / CONCAT / TEXTJOIN — merge text with delimiters<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">TEXT function — format numbers as text (dates, currency)<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">UPPER, LOWER, PROPER — case conversion<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--purple);"></div><div class="topic-text">SUBSTITUTE, REPLACE — text manipulation<span class="diff diff-i">Intermediate</span></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-icon" style="background:var(--purple-light);color:var(--purple);">✎</div><div class="panel-title" style="color:var(--purple);">Practice Exercises</div></div>
+      <div class="panel-body">
+        <div class="practice-item"><div class="practice-num" style="background:var(--purple-light);color:var(--purple);">1</div><div class="practice-text">Pull employee salaries using INDEX+MATCH where name is not in column A</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--purple-light);color:var(--purple);">2</div><div class="practice-text">Use XLOOKUP to find a product price with a fallback "Not Found" message</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--purple-light);color:var(--purple);">3</div><div class="practice-text">Extract first and last name from a full name column using LEFT/FIND</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--purple-light);color:var(--purple);">4</div><div class="practice-text">Clean a messy imported dataset: remove spaces, fix case, strip special chars</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--purple-light);color:var(--purple);">5</div><div class="practice-text">Build a dynamic invoice: VLOOKUP to auto-fill price from a product list</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--purple-light);color:var(--purple);">6</div><div class="practice-text">Use TEXTJOIN to build a comma-separated list of regions per manager</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 3-4 -->
+<section class="day-section" id="day34">
+  <div class="day-header">
+    <div class="day-number" style="background:var(--blue-light);color:var(--blue);">3–4</div>
+    <div class="day-meta">
+      <div class="day-tag" style="color:var(--blue);">Day 3–4</div>
+      <div class="day-title-big">Data Cleaning & Handling</div>
+      <div class="day-desc">Real-world data is messy — these skills set analysts apart</div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-header"><div class="panel-icon" style="background:var(--blue-light);color:var(--blue);">▶</div><div class="panel-title" style="color:var(--blue);">Subtopics</div></div>
+      <div class="panel-body">
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Remove duplicates (Data tab + formula-based with COUNTIF)<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Flash Fill (Ctrl+E) — pattern-based auto-fill<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Text to Columns — delimited and fixed-width splits<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Data Validation — dropdowns, number ranges, date constraints<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Conditional Formatting — highlight rules, color scales, data bars<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Find & Replace with wildcards (* and ?)<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Sorting — multi-level sort, sort by color or icon<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Filtering — AutoFilter, custom filter, filter by color<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Advanced Filter — copy to another location, unique records<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Freeze Panes — rows and columns<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">UNIQUE, SORT, FILTER functions (Excel 365 dynamic arrays)<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Handling dates: DATEVALUE, YEAR, MONTH, DAY, DATEDIF, EDATE, EOMONTH<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Handling blank cells: ISBLANK, COUNTA tricks, filling blanks with Ctrl+G<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--blue);"></div><div class="topic-text">Protecting sheets and locking cells<span class="diff diff-b">Beginner</span></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-icon" style="background:var(--blue-light);color:var(--blue);">✎</div><div class="panel-title" style="color:var(--blue);">Practice Exercises</div></div>
+      <div class="panel-body">
+        <div class="practice-item"><div class="practice-num" style="background:var(--blue-light);color:var(--blue);">1</div><div class="practice-text">Take a raw HR export, remove duplicates, fix inconsistent department names</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--blue-light);color:var(--blue);">2</div><div class="practice-text">Build a dynamic dropdown that changes based on another cell's selection</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--blue-light);color:var(--blue);">3</div><div class="practice-text">Highlight overdue invoices (date &gt; today) in red using conditional formatting</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--blue-light);color:var(--blue);">4</div><div class="practice-text">Split a "City, State, ZIP" column into three using Text to Columns</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--blue-light);color:var(--blue);">5</div><div class="practice-text">Use FILTER + UNIQUE to create a live unique-values list from a dataset</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--blue-light);color:var(--blue);">6</div><div class="practice-text">Calculate tenure in years and months using DATEDIF for an employee list</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--blue-light);color:var(--blue);">7</div><div class="practice-text">Flag entries where required fields are blank using ISBLANK + IF</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--blue-light);color:var(--blue);">8</div><div class="practice-text">Build a validation sheet: dropdown, whole number range, and date picker</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 5-6 -->
+<section class="day-section" id="day56">
+  <div class="day-header">
+    <div class="day-number" style="background:var(--amber-light);color:var(--amber);">5–6</div>
+    <div class="day-meta">
+      <div class="day-tag" style="color:var(--amber);">Day 5–6 &nbsp;·&nbsp; <span class="fin-badge">Finance Focus</span></div>
+      <div class="day-title-big">Pivot Tables</div>
+      <div class="day-desc">The #1 tool cited in finance analyst interviews — master every feature</div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-header"><div class="panel-icon" style="background:var(--amber-light);color:var(--amber);">▶</div><div class="panel-title" style="color:var(--amber);">Subtopics</div></div>
+      <div class="panel-body">
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Creating a pivot table — source data requirements<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Rows, Columns, Values, Filters areas — how they work<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Value field settings: Sum, Count, Average, Max, % of Total<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Grouping: by date (month, quarter, year), by number range<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Slicers — visual interactive filters<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Timelines — date-based slicers<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Calculated fields — custom formulas inside pivot<span class="diff diff-a">Advanced</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Calculated items — custom groupings within a field<span class="diff diff-a">Advanced</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Pivot table layout: Compact, Outline, Tabular<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Show values as: % of Grand Total, Running Total, Rank<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Refresh pivot — manual and auto on open<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Pivot charts — linked dynamic charts<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Drill-down — double-click to see source rows<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Multiple consolidation ranges / multiple source tables<span class="diff diff-a">Advanced</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--amber);"></div><div class="topic-text">Power Pivot basics — data model, table relationships (bonus)<span class="diff diff-a">Advanced</span></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-icon" style="background:var(--amber-light);color:var(--amber);">✎</div><div class="panel-title" style="color:var(--amber);">Practice Exercises</div></div>
+      <div class="panel-body">
+        <div class="practice-item"><div class="practice-num" style="background:var(--amber-light);color:var(--amber);">1</div><div class="practice-text">Build a sales dashboard pivot: revenue by region × product, slicers for year and quarter</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--amber-light);color:var(--amber);">2</div><div class="practice-text">Summarise a P&L dataset by month — show % of grand total for each expense line</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--amber-light);color:var(--amber);">3</div><div class="practice-text">Use grouping to show quarterly revenue from daily transaction data</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--amber-light);color:var(--amber);">4</div><div class="practice-text">Create a calculated field for Profit Margin % inside a pivot table</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--amber-light);color:var(--amber);">5</div><div class="practice-text">Add a timeline slicer and connect it to two pivot tables on the same sheet</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--amber-light);color:var(--amber);">6</div><div class="practice-text">Use "Show Values As → Running Total" for a cumulative revenue view</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--amber-light);color:var(--amber);">7</div><div class="practice-text">Build a variance pivot: actual vs budget by department using calculated items</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 7-8 -->
+<section class="day-section" id="day78">
+  <div class="day-header">
+    <div class="day-number" style="background:var(--red-light);color:var(--red);">7–8</div>
+    <div class="day-meta">
+      <div class="day-tag" style="color:var(--red);">Day 7–8 &nbsp;·&nbsp; <span class="fin-badge" style="color:var(--red);background:var(--red-light);">Finance Focus</span></div>
+      <div class="day-title-big">Charts & Financial Functions</div>
+      <div class="day-desc">The finance MBA edge — model-ready functions and board-ready charts</div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-header"><div class="panel-icon" style="background:var(--red-light);color:var(--red);">▶</div><div class="panel-title" style="color:var(--red);">Subtopics</div></div>
+      <div class="panel-body">
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">Chart types: Column, Bar, Line, Combo, Waterfall, Pie<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">Chart formatting: gridlines, axis labels, data labels, legend<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">Combo chart — Bar + Line with secondary axis (revenue + margin%)<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">Sparklines — tiny inline charts in cells<span class="diff diff-b">Beginner</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">Dynamic chart title using cell reference<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">NPV — Net Present Value: syntax, cash flow range<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">IRR — Internal Rate of Return: iterative calculation<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">XNPV / XIRR — irregular cash flow dates (more accurate)<span class="diff diff-a">Advanced</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">PMT — loan/EMI payment calculation<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">PV / FV — present and future value of lump sums<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">NPER — number of periods; RATE — interest rate per period<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">CAGR formula — manual: (End/Start)^(1/n) - 1<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">Depreciation: SLN (straight-line), DB, DDB (declining balance)<span class="diff diff-i">Intermediate</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">What-If Analysis: Goal Seek, Data Tables, Scenario Manager<span class="diff diff-a">Advanced</span></div></div>
+        <div class="topic-item"><div class="topic-dot" style="background:var(--red);"></div><div class="topic-text">Sensitivity tables — 2D data table for financial models<span class="diff diff-a">Advanced</span></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-icon" style="background:var(--red-light);color:var(--red);">✎</div><div class="panel-title" style="color:var(--red);">Practice Exercises</div></div>
+      <div class="panel-body">
+        <div class="practice-item"><div class="practice-num" style="background:var(--red-light);color:var(--red);">1</div><div class="practice-text">Build a loan amortization table using PMT, PV, IPMT, PPMT</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--red-light);color:var(--red);">2</div><div class="practice-text">Calculate NPV and IRR for a 5-year project with initial investment and cash flows</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--red-light);color:var(--red);">3</div><div class="practice-text">Use XIRR on a VC investment with irregular investment and exit dates</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--red-light);color:var(--red);">4</div><div class="practice-text">Create a CAGR summary table for revenue across 3 companies over 5 years</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--red-light);color:var(--red);">5</div><div class="practice-text">Build a combo chart: quarterly revenue bars + net margin % on secondary axis</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--red-light);color:var(--red);">6</div><div class="practice-text">Use Goal Seek to find the sales volume needed to break even</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--red-light);color:var(--red);">7</div><div class="practice-text">Build a 2-variable sensitivity table: NPV vs discount rate × terminal growth rate</div></div>
+        <div class="practice-item"><div class="practice-num" style="background:var(--red-light);color:var(--red);">8</div><div class="practice-text">Build a depreciation schedule using SLN and DDB, compare both in a chart</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CHECKLIST -->
+<section id="checklist" style="scroll-margin-top:76px;margin-bottom:52px;">
+  <div class="section-heading">Self-Checklist</div>
+  <div class="section-sub">Check off topics as you complete them — your progress saves in this browser tab</div>
+  <div class="progress-wrap" style="margin-bottom:8px;"><div class="progress-bar-fill" id="prog-fill" style="width:0%;"></div></div>
+  <div class="progress-text" id="prog-text">0 of 0 topics completed</div>
+  <br>
+  <div class="checklist-grid" id="checklists"></div>
+</section>
+
+<hr class="section-divider">
+
+<!-- INTERVIEW Q&A -->
+<section id="interview" style="scroll-margin-top:76px;margin-bottom:52px;">
+  <div class="section-heading">Interview Q&A</div>
+  <div class="section-sub">Common Excel questions asked in finance interviews — click to reveal answers</div>
+  <div class="qa-list">
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">What is the difference between VLOOKUP and INDEX+MATCH?</div><div class="qa-toggle">+</div></div><div class="qa-a">VLOOKUP can only look to the right of the lookup column and breaks if columns are inserted. INDEX+MATCH is more flexible — it can look in any direction, is faster on large datasets, and doesn't break when columns shift. In interviews, always mention that INDEX+MATCH is the preferred professional choice and explain why.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">When would you use XIRR instead of IRR?</div><div class="qa-toggle">+</div></div><div class="qa-a">IRR assumes cash flows occur at perfectly regular intervals. XIRR lets you specify actual dates for each cash flow, making it far more accurate for real-world investments where payments don't fall on exact anniversaries. For any VC, PE, or project finance scenario, XIRR is the correct tool.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">How do you build a sensitivity analysis in Excel?</div><div class="qa-toggle">+</div></div><div class="qa-a">Use a 2-variable Data Table under What-If Analysis. Set up your base formula, then create a table with one variable along rows and another along columns. Excel recalculates the output for every combination. This is standard practice in financial modelling for showing how NPV, revenue, or margin change under different assumptions.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">What is a calculated field in a pivot table?</div><div class="qa-toggle">+</div></div><div class="qa-a">A calculated field is a custom formula added inside a pivot table that uses existing field values. For example, you can add a "Profit Margin %" field as Profit / Revenue without needing that column in your source data. It's very useful for finance dashboards where you want ratios computed dynamically.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">What is the difference between NPV and XNPV?</div><div class="qa-toggle">+</div></div><div class="qa-a">NPV assumes cash flows arrive at the end of each equal period. XNPV accepts specific dates for each cash flow, making it more precise. In practice, financial analysts prefer XNPV for project valuations or DCF models where actual payment dates are known.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">How would you remove duplicates while keeping the most recent record?</div><div class="qa-toggle">+</div></div><div class="qa-a">Sort the data by the date column descending first, then use Remove Duplicates. Since Excel keeps the first occurrence, sorting descending ensures you keep the most recent one. Alternatively, use a helper COUNTIF column to flag duplicates and filter them out manually for more control.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">What is the use of IFERROR and when should you use it?</div><div class="qa-toggle">+</div></div><div class="qa-a">IFERROR wraps a formula and returns a custom value if it produces any error (#N/A, #DIV/0!, #VALUE!, etc.). Use it to make reports cleaner — for example, =IFERROR(VLOOKUP(...),"Not Found"). However, use it carefully: wrapping everything in IFERROR can hide real formula mistakes, so only apply it where errors are genuinely expected.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">Explain the PMT function and its arguments.</div><div class="qa-toggle">+</div></div><div class="qa-a">PMT(rate, nper, pv) calculates the fixed periodic payment for a loan. Rate is the interest rate per period (annual rate / 12 for monthly), nper is the total number of payments, and pv is the present value (loan amount). The result is negative because it represents a cash outflow. You can add fv (future value) and type (payment timing) as optional arguments.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">How do slicers differ from filters in a pivot table?</div><div class="qa-toggle">+</div></div><div class="qa-a">Filters in a pivot are tucked into the field area and can be hard to see. Slicers are visual button panels that sit on the sheet — they're easier to use, visually clear, and one slicer can filter multiple pivot tables simultaneously. For dashboards, slicers are always the professional choice.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">What is CAGR and how do you calculate it in Excel?</div><div class="qa-toggle">+</div></div><div class="qa-a">CAGR (Compound Annual Growth Rate) represents the steady rate at which a value would have grown from start to end. The formula is: (End Value / Start Value)^(1/Number of Years) - 1. In Excel: =(B2/B1)^(1/A2-A1)-1 where B holds values and A holds years, or simply =(End/Start)^(1/n)-1. There is no built-in CAGR function — you always write it manually.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">How do you protect certain cells while leaving others editable?</div><div class="qa-toggle">+</div></div><div class="qa-a">First, select all cells and uncheck "Locked" in Format Cells → Protection. Then select only the cells you want to protect and check "Locked." Finally, go to Review → Protect Sheet. Only the cells you locked will be protected. This is standard practice for financial models to prevent users from accidentally overwriting formulas.</div></div>
+    <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)"><div class="qa-q-icon">Q</div><div class="qa-q-text">What are dynamic arrays and how do they change how you work in Excel?</div><div class="qa-toggle">+</div></div><div class="qa-a">Dynamic arrays (Excel 365) allow formulas like FILTER, UNIQUE, SORT, and SEQUENCE to return results that automatically "spill" into multiple cells. This eliminates the need for Ctrl+Shift+Enter array formulas and makes data manipulation much cleaner. For example, =UNIQUE(A:A) instantly returns a deduplicated list that updates as source data changes.</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CHEAT SHEET -->
+<section id="cheatsheet" style="scroll-margin-top:76px;margin-bottom:52px;">
+  <div class="section-heading">Formula Cheat Sheet</div>
+  <div class="section-sub">Quick syntax reference — print this or keep it open while practising</div>
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <div class="cheat-card-header" style="background:var(--green-light);color:var(--green);">Lookup Functions</div>
+      <table class="cheat-table">
+        <tr><td>VLOOKUP</td><td>(value, table, col_index, [0/1])</td></tr>
+        <tr><td>HLOOKUP</td><td>(value, table, row_index, [0/1])</td></tr>
+        <tr><td>INDEX</td><td>(array, row_num, [col_num])</td></tr>
+        <tr><td>MATCH</td><td>(value, array, [0/-1/1])</td></tr>
+        <tr><td>XLOOKUP</td><td>(val, look_arr, ret_arr, [if_not_found])</td></tr>
+      </table>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-card-header" style="background:var(--purple-light);color:var(--purple);">Conditional / Logic</div>
+      <table class="cheat-table">
+        <tr><td>IF</td><td>(condition, value_if_true, value_if_false)</td></tr>
+        <tr><td>IFS</td><td>(cond1, val1, cond2, val2, ...)</td></tr>
+        <tr><td>SUMIF</td><td>(range, criteria, [sum_range])</td></tr>
+        <tr><td>SUMIFS</td><td>(sum_rng, crit_rng1, crit1, ...)</td></tr>
+        <tr><td>COUNTIF</td><td>(range, criteria)</td></tr>
+        <tr><td>AVERAGEIF</td><td>(range, criteria, [avg_range])</td></tr>
+        <tr><td>IFERROR</td><td>(value, value_if_error)</td></tr>
+      </table>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-card-header" style="background:var(--blue-light);color:var(--blue);">Text Functions</div>
+      <table class="cheat-table">
+        <tr><td>LEFT</td><td>(text, num_chars)</td></tr>
+        <tr><td>RIGHT</td><td>(text, num_chars)</td></tr>
+        <tr><td>MID</td><td>(text, start_num, num_chars)</td></tr>
+        <tr><td>FIND</td><td>(find_text, within_text, [start])</td></tr>
+        <tr><td>TRIM</td><td>(text)</td></tr>
+        <tr><td>SUBSTITUTE</td><td>(text, old, new, [instance])</td></tr>
+        <tr><td>TEXTJOIN</td><td>(delimiter, ignore_empty, text1, ...)</td></tr>
+        <tr><td>TEXT</td><td>(value, format_text) e.g. "dd-mmm-yy"</td></tr>
+      </table>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-card-header" style="background:var(--amber-light);color:var(--amber);">Date Functions</div>
+      <table class="cheat-table">
+        <tr><td>TODAY()</td><td>Current date (no arguments)</td></tr>
+        <tr><td>YEAR/MONTH/DAY</td><td>(date)</td></tr>
+        <tr><td>DATEDIF</td><td>(start, end, "Y"/"M"/"D")</td></tr>
+        <tr><td>EDATE</td><td>(start_date, months)</td></tr>
+        <tr><td>EOMONTH</td><td>(start_date, months)</td></tr>
+        <tr><td>NETWORKDAYS</td><td>(start, end, [holidays])</td></tr>
+      </table>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-card-header" style="background:var(--red-light);color:var(--red);">Financial Functions</div>
+      <table class="cheat-table">
+        <tr><td>NPV</td><td>(rate, value1, [value2], ...)</td></tr>
+        <tr><td>IRR</td><td>(values, [guess])</td></tr>
+        <tr><td>XNPV</td><td>(rate, values, dates)</td></tr>
+        <tr><td>XIRR</td><td>(values, dates, [guess])</td></tr>
+        <tr><td>PMT</td><td>(rate, nper, pv, [fv], [type])</td></tr>
+        <tr><td>PV</td><td>(rate, nper, pmt, [fv], [type])</td></tr>
+        <tr><td>FV</td><td>(rate, nper, pmt, [pv], [type])</td></tr>
+        <tr><td>RATE</td><td>(nper, pmt, pv, [fv], [type])</td></tr>
+        <tr><td>SLN</td><td>(cost, salvage, life)</td></tr>
+        <tr><td>CAGR</td><td>=(End/Start)^(1/n)-1 [manual]</td></tr>
+      </table>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-card-header" style="background:var(--teal-light);color:var(--teal);">Dynamic Array (365)</div>
+      <table class="cheat-table">
+        <tr><td>FILTER</td><td>(array, include, [if_empty])</td></tr>
+        <tr><td>UNIQUE</td><td>(array, [by_col], [exactly_once])</td></tr>
+        <tr><td>SORT</td><td>(array, [sort_index], [order])</td></tr>
+        <tr><td>SORTBY</td><td>(array, by_array, [order], ...)</td></tr>
+        <tr><td>SEQUENCE</td><td>(rows, [cols], [start], [step])</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- TIPS & TRICKS -->
+<section id="tips" style="scroll-margin-top:76px;margin-bottom:52px;">
+  <div class="section-heading">Tips & Tricks</div>
+  <div class="section-sub">Pro analyst habits that save time and impress interviewers</div>
+  <div class="tips-grid">
+    <div class="tip-card"><div class="tip-icon">⚡</div><div class="tip-title">Essential shortcuts</div><div class="tip-body"><code>F4</code> toggles absolute refs · <code>Ctrl+Shift+L</code> toggles filters · <code>Alt+=</code> auto-SUM · <code>Ctrl+`</code> shows formulas · <code>Ctrl+T</code> converts to table · <code>Ctrl+E</code> Flash Fill · <code>F5 → Special</code> selects blanks/formulas</div></div>
+    <div class="tip-card"><div class="tip-icon">📋</div><div class="tip-title">Use Excel Tables</div><div class="tip-body">Always convert raw data to a Table (<code>Ctrl+T</code>) before building anything. Tables auto-expand, work beautifully with pivot tables, and use readable structured references like <code>=Table1[Revenue]</code> instead of cryptic cell ranges.</div></div>
+    <div class="tip-card"><div class="tip-icon">🔒</div><div class="tip-title">Model best practices</div><div class="tip-body">Colour-code your models: blue for hard-coded inputs, black for formulas, green for links from other sheets. Lock all formula cells. Never hard-code numbers inside formulas — always reference a cell. This is what separates junior from senior analysts.</div></div>
+    <div class="tip-card"><div class="tip-icon">🔍</div><div class="tip-title">Audit formulas</div><div class="tip-body">Use <code>Trace Precedents</code> and <code>Trace Dependents</code> (Formulas tab) to visually map what a cell depends on. <code>Evaluate Formula</code> (F9 inside formula bar) steps through calculations one at a time — invaluable for debugging nested formulas.</div></div>
+    <div class="tip-card"><div class="tip-icon">📊</div><div class="tip-title">Chart tips</div><div class="tip-body">Delete gridlines and the chart border for cleaner visuals. Use a secondary axis for % metrics alongside absolute values. Start bar charts from zero — never truncate the axis. Use a waterfall chart for P&L and bridge analysis instead of stacked bars.</div></div>
+    <div class="tip-card"><div class="tip-icon">🧠</div><div class="tip-title">Interview mindset</div><div class="tip-body">Think out loud while solving Excel problems. Explain why you choose INDEX+MATCH over VLOOKUP, or XIRR over IRR. Interviewers care about your reasoning as much as your answer. If you make a mistake, catch it and fix it — that shows maturity.</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- COMMON MISTAKES -->
+<section id="mistakes" style="scroll-margin-top:76px;margin-bottom:52px;">
+  <div class="section-heading">Common Mistakes to Avoid</div>
+  <div class="section-sub">Errors that trip up candidates in interviews — know these cold</div>
+  <div class="mistakes-list">
+    <div class="mistake-item"><div class="mistake-wrong">✗ VLOOKUP with approximate match by default</div><div class="mistake-right"><strong>Fix:</strong> Always use 0 (or FALSE) as the 4th argument for exact match unless you deliberately need sorted-range lookups. Forgetting this returns wrong results silently.</div></div>
+    <div class="mistake-item"><div class="mistake-wrong">✗ Using NPV for the first cash outflow</div><div class="mistake-right"><strong>Fix:</strong> Excel's NPV function discounts all values including the first. Subtract the initial investment separately: =NPV(rate, future_cashflows) - initial_investment.</div></div>
+    <div class="mistake-item"><div class="mistake-wrong">✗ Hardcoding numbers inside formulas</div><div class="mistake-right"><strong>Fix:</strong> Always reference a cell. Write =A2*B5 not =A2*0.18. This makes models auditable, updatable, and professional.</div></div>
+    <div class="mistake-item"><div class="mistake-wrong">✗ Not pressing F4 to lock references before copying</div><div class="mistake-right"><strong>Fix:</strong> Before dragging a formula, check whether any references should be absolute ($). Forgetting this is the #1 formula error in finance models.</div></div>
+    <div class="mistake-item"><div class="mistake-wrong">✗ Pivot table not refreshing after data changes</div><div class="mistake-right"><strong>Fix:</strong> Right-click the pivot → Refresh. Or set it to auto-refresh on open: PivotTable Options → Data → Refresh data when opening file.</div></div>
+    <div class="mistake-item"><div class="mistake-wrong">✗ Wrapping everything in IFERROR</div><div class="mistake-right"><strong>Fix:</strong> Only use IFERROR where errors are genuinely expected (e.g. lookups). Blanket IFERROR hides real formula mistakes and makes debugging impossible.</div></div>
+    <div class="mistake-item"><div class="mistake-wrong">✗ Using IRR for irregular cash flow timing</div><div class="mistake-right"><strong>Fix:</strong> Use XIRR with actual dates whenever cash flows don't occur at perfectly regular intervals. IRR in those cases gives a misleading rate.</div></div>
+    <div class="mistake-item"><div class="mistake-wrong">✗ Deleting rows/columns that break named ranges</div><div class="mistake-right"><strong>Fix:</strong> Use Excel Tables instead of named ranges — they resize automatically. If using named ranges, check Name Manager after any structural changes.</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- DATASETS -->
+<section id="datasets" style="scroll-margin-top:76px;margin-bottom:52px;">
+  <div class="section-heading">Free Practice Datasets</div>
+  <div class="section-sub">Real data makes practice stick — download these and apply every topic you learn</div>
+  <div class="ds-grid">
+    <div class="ds-card">
+      <div class="ds-name">Kaggle — Financial Datasets</div>
+      <div class="ds-desc">Thousands of free datasets including sales data, stock prices, P&L reports, and banking datasets. Best source for finance-specific practice data.</div>
+      <span class="ds-tag" style="background:var(--green-light);color:var(--green);">Finance · Sales · Banking</span>
+      <div class="ds-url">kaggle.com/datasets</div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-name">Superstore Sales Dataset</div>
+      <div class="ds-desc">Classic retail dataset with orders, products, regions, and profit. Perfect for all pivot table and chart exercises — widely used in analyst interviews.</div>
+      <span class="ds-tag" style="background:var(--blue-light);color:var(--blue);">Pivot Tables · Charts</span>
+      <div class="ds-url">Available on Kaggle — search "Superstore"</div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-name">World Bank Open Data</div>
+      <div class="ds-desc">GDP, inflation, unemployment, and financial indicators for 200+ countries. Great for CAGR calculations, trend charts, and financial function practice.</div>
+      <span class="ds-tag" style="background:var(--amber-light);color:var(--amber);">Macro · Financial Functions</span>
+      <div class="ds-url">data.worldbank.org</div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-name">NSE / BSE Historical Data</div>
+      <div class="ds-desc">Free historical stock price data from Indian exchanges. Use for IRR, CAGR, charting, and financial modelling practice with real market data.</div>
+      <span class="ds-tag" style="background:var(--red-light);color:var(--red);">IRR · CAGR · Charts</span>
+      <div class="ds-url">nseindia.com → Market Data</div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-name">Sample Financial Model (CFI)</div>
+      <div class="ds-desc">Corporate Finance Institute offers free Excel model templates including DCF, LBO, and 3-statement models. Study their structure and formula style.</div>
+      <span class="ds-tag" style="background:var(--purple-light);color:var(--purple);">Modelling · Financial Functions</span>
+      <div class="ds-url">corporatefinanceinstitute.com/resources</div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-name">MCA / Screener.in Data</div>
+      <div class="ds-desc">Download Indian company financials — income statement, balance sheet, cash flows — in Excel. Ideal for practicing pivot tables and financial analysis.</div>
+      <span class="ds-tag" style="background:var(--teal-light);color:var(--teal);">Indian Finance · Pivot</span>
+      <div class="ds-url">screener.in → Export to Excel</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Excel Mastery · 8-Day Interview Prep · <span>Finance MBA Track</span><br>
+  <span style="color:var(--ink-soft);font-size:12px;margin-top:5px;display:block;">Open in any browser · Works offline · Checklist saves in session</span>
+</footer>
+
+<script>
+// Q&A toggle
+function toggleQA(el){
+  const ans=el.nextElementSibling;
+  const tog=el.querySelector('.qa-toggle');
+  const isOpen=ans.classList.contains('open');
+  document.querySelectorAll('.qa-a').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.qa-toggle').forEach(t=>t.classList.remove('open'));
+  if(!isOpen){ans.classList.add('open');tog.classList.add('open');}
+}
+
+// Checklist
+const checkData=[
+  {title:"Day 1 · Basics & Formulas",color:"var(--green)",items:["Cell referencing (relative, absolute, mixed)","Named ranges","SUM, AVERAGE, MIN, MAX, COUNT","IF, nested IF, IFS","AND, OR, NOT operators","SUMIF, SUMIFS, COUNTIFS","Error handling: IFERROR, IFNA","Paste Special","Key shortcuts"]},
+  {title:"Day 2 · Lookup & Text",color:"var(--purple)",items:["VLOOKUP (exact + approx)","HLOOKUP","INDEX + MATCH","XLOOKUP","LEFT, RIGHT, MID","LEN, FIND, SEARCH","TRIM, CLEAN","CONCATENATE / TEXTJOIN","TEXT, UPPER, LOWER","SUBSTITUTE, REPLACE"]},
+  {title:"Day 3–4 · Data Handling",color:"var(--blue)",items:["Remove duplicates","Flash Fill","Text to Columns","Data Validation","Conditional Formatting","Find & Replace with wildcards","Multi-level sorting","AutoFilter + Advanced Filter","UNIQUE, SORT, FILTER (365)","Date functions: DATEDIF, EDATE","Handle blanks with ISBLANK","Protect sheets & lock cells"]},
+  {title:"Day 5–6 · Pivot Tables",color:"var(--amber)",items:["Create pivot from scratch","Rows / Columns / Values / Filters","Value field settings","Grouping by date & range","Slicers","Timelines","Calculated fields","Calculated items","Show values as %","Running totals","Pivot charts","Drill-down"]},
+  {title:"Day 7–8 · Charts & Finance",color:"var(--red)",items:["Column, Bar, Line, Waterfall charts","Combo chart with dual axis","Sparklines","NPV & IRR","XNPV & XIRR","PMT, PV, FV, NPER, RATE","CAGR manual formula","Depreciation: SLN, DDB","Goal Seek","2-variable Sensitivity Table","Scenario Manager"]}
+];
+const grid=document.getElementById('checklists');
+let allItems=0,doneItems=0;
+checkData.forEach((group,gi)=>{
+  allItems+=group.items.length;
+  const card=document.createElement('div');card.className='check-card';
+  card.innerHTML=`<div class="check-card-title" style="color:${group.color};">${group.title}</div>`+
+    group.items.map((item,ii)=>`<label class="check-item" id="ci-${gi}-${ii}"><input type="checkbox" onchange="tickItem(${gi},${ii},this)"><span class="check-label">${item}</span></label>`).join('');
+  grid.appendChild(card);
+});
+document.getElementById('prog-text').textContent=`0 of ${allItems} topics completed`;
+function tickItem(gi,ii,cb){
+  const label=document.getElementById(`ci-${gi}-${ii}`);
+  label.classList.toggle('done',cb.checked);
+  doneItems=document.querySelectorAll('.check-item input:checked').length;
+  document.getElementById('prog-fill').style.width=(doneItems/allItems*100)+'%';
+  document.getElementById('prog-text').textContent=`${doneItems} of ${allItems} topics completed`;
+}
+</script>
+</body>
+</html>
